@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="ORIO Bloodbank" />
+    <meta name="application-name" content="ORIO Bloodbank" />
+    <meta name="msapplication-TileColor" content="#0F172A" />
+
+    <!-- Fallback SVG nội tuyến tránh lỗi Could not find module trên CodeSandbox; tự thay bằng PNG thật trên Vercel -->
+    <link
+      id="orio-favicon-fallback"
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M32 12C32 12 18 28 18 38a14 14 0 0 0 28 0c0-10-14-26-14-26z' fill='%23f43f5e'/%3E%3C/svg%3E"
+    />
+    <title>ORIO - Bloodbank | Hệ Thống Quản Lý Ngân Hàng Máu</title>
+
+    <!-- Font Tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Chạy đồng bộ ngay trong <head>: CodeSandbox (Tailwind CDN, né lỗi tĩnh) vs Vercel/HTTPS (tiêm đồng bộ Logo PNG + Manifest PWA) -->
+    <script>
+      (function () {
+        var host = window.location.hostname || "";
+        var laSandbox =
+          host.indexOf("csb.app") !== -1 ||
+          host.indexOf("codesandbox.io") !== -1;
+
+        if (laSandbox) {
+          var s = document.createElement("script");
+          s.src = "https://cdn.tailwindcss.com";
+          s.onload = function () {
+            if (window.tailwind) {
+              window.tailwind.config = {
+                theme: {
+                  extend: {
+                    fontFamily: {
+                      sans: [
+                        '"Be Vietnam Pro"',
+                        "system-ui",
+                        "-apple-system",
+                        "sans-serif",
+                      ],
+                    },
+                    boxShadow: {
+                      card: "0 4px 18px rgba(15, 23, 42, 0.05)",
+                      soft: "0 8px 30px rgba(59, 130, 246, 0.08)",
+                    },
+                  },
+                },
+              };
+            }
+          };
+          document.head.appendChild(s);
+          return;
+        }
+
+        var fallbackIcon = document.getElementById("orio-favicon-fallback");
+        if (fallbackIcon && fallbackIcon.parentNode) {
+          fallbackIcon.parentNode.removeChild(fallbackIcon);
+        }
+
+        var logoUrl = "/" + "orio-bloodbank-logo.png";
+        var manifestUrl = "/" + "manifest.json";
+
+        var addHeadEl = function (tag, attrs) {
+          var el = document.createElement(tag);
+          for (var k in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+              el.setAttribute(k, attrs[k]);
+            }
+          }
+          document.head.appendChild(el);
+        };
+
+        addHeadEl("meta", {
+          name: "msapplication-TileImage",
+          content: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "icon",
+          type: "image/png",
+          sizes: "192x192",
+          href: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "icon",
+          type: "image/png",
+          sizes: "512x512",
+          href: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "shortcut icon",
+          type: "image/png",
+          href: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "apple-touch-icon",
+          href: logoUrl,
+        });
+        addHeadEl("link", {
+          rel: "manifest",
+          href: manifestUrl,
+        });
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-[#F5F9FF] text-slate-800 font-sans antialiased selection:bg-sky-200 selection:text-sky-950"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
