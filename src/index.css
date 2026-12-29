@@ -1,0 +1,410 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* Bảo vệ dấu mũ/dấu thanh tiếng Việt chữ IN HOA không bị cắt phẳng trên Chrome/Edge */
+.orio-vn-name {
+  line-height: 1.38 !important;
+  padding-top: 2px;
+  padding-bottom: 1px;
+}
+
+/* Thanh cuộn tinh gọn kiểu Pastel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff6ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bfdbfe;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd;
+}
+
+/* ============================================================================
+ *  CHẾ ĐỘ TRỰC ĐÊM "PASTEL MIDNIGHT" (V3.1 — TƯƠNG PHẢN CAO TOÀN DIỆN 7 TAB)
+ *  - Vá triệt để lỗi chữ trắng / vàng dạ quang mất chữ trên nền sáng
+ *  - Đồng bộ cả <main>, Modal, Drawer, Bottom Nav & Cảnh báo cận date 2 mức
+ *  - Giữ nguyên giấy trắng chữ đen chuẩn ISO cho 3 khổ in (A4 / A5 / TSC 247)
+ * ============================================================================ */
+html.orio-midnight ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+html.orio-midnight ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.orio-midnight body,
+html.orio-midnight .orio-app-shell {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Nền trắng & xám nhạt (phủ cả main và toàn bộ Modal/Drawer trong app-shell) */
+html.orio-midnight .orio-app-shell .bg-white,
+html.orio-midnight .orio-app-shell .bg-white\/95,
+html.orio-midnight .orio-app-shell .bg-white\/90,
+html.orio-midnight .orio-app-shell .bg-white\/85,
+html.orio-midnight .orio-app-shell .bg-white\/80,
+html.orio-midnight .orio-app-shell .bg-white\/70 {
+  background-color: #131c31 !important;
+  color: #e2e8f0 !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-slate-50,
+html.orio-midnight .orio-app-shell .bg-slate-50\/70,
+html.orio-midnight .orio-app-shell .bg-slate-50\/50,
+html.orio-midnight .orio-app-shell .bg-slate-100,
+html.orio-midnight .orio-app-shell .bg-slate-100\/80,
+html.orio-midnight .orio-app-shell .bg-slate-200 {
+  background-color: #1b2640 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Quy đổi đồng bộ toàn bộ nền Pastel sáng sang Deep Midnight Tint (độ tương phản >= 7:1) */
+html.orio-midnight .orio-app-shell .bg-amber-50,
+html.orio-midnight .orio-app-shell .bg-amber-50\/70,
+html.orio-midnight .orio-app-shell .bg-amber-50\/80,
+html.orio-midnight .orio-app-shell .bg-amber-50\/60,
+html.orio-midnight .orio-app-shell .bg-amber-50\/45,
+html.orio-midnight .orio-app-shell .bg-amber-50\/40,
+html.orio-midnight .orio-app-shell .bg-amber-100,
+html.orio-midnight .orio-app-shell .bg-amber-100\/80,
+html.orio-midnight .orio-app-shell .bg-amber-200,
+html.orio-midnight .orio-app-shell .bg-amber-200\/90,
+html.orio-midnight .orio-app-shell .bg-yellow-50,
+html.orio-midnight .orio-app-shell .bg-orange-50,
+html.orio-midnight .orio-app-shell .bg-orange-50\/45,
+html.orio-midnight .orio-app-shell .bg-orange-50\/40,
+html.orio-midnight .orio-app-shell .bg-orange-100 {
+  background-color: #2c2111 !important;
+  border-color: #92400e !important;
+  color: #fef3c7 !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-sky-50,
+html.orio-midnight .orio-app-shell .bg-sky-50\/70,
+html.orio-midnight .orio-app-shell .bg-sky-50\/80,
+html.orio-midnight .orio-app-shell .bg-sky-100,
+html.orio-midnight .orio-app-shell .bg-cyan-50,
+html.orio-midnight .orio-app-shell .bg-cyan-50\/45,
+html.orio-midnight .orio-app-shell .bg-cyan-50\/40,
+html.orio-midnight .orio-app-shell .bg-cyan-50\/30,
+html.orio-midnight .orio-app-shell .bg-cyan-50\/20,
+html.orio-midnight .orio-app-shell .bg-cyan-100 {
+  background-color: #102438 !important;
+  border-color: #075985 !important;
+  color: #e0f2fe !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-emerald-50,
+html.orio-midnight .orio-app-shell .bg-emerald-50\/95,
+html.orio-midnight .orio-app-shell .bg-emerald-50\/70,
+html.orio-midnight .orio-app-shell .bg-emerald-50\/45,
+html.orio-midnight .orio-app-shell .bg-emerald-50\/30,
+html.orio-midnight .orio-app-shell .bg-emerald-100,
+html.orio-midnight .orio-app-shell .bg-emerald-100\/80,
+html.orio-midnight .orio-app-shell .bg-teal-50,
+html.orio-midnight .orio-app-shell .bg-teal-50\/70,
+html.orio-midnight .orio-app-shell .bg-teal-50\/45,
+html.orio-midnight .orio-app-shell .bg-teal-100 {
+  background-color: #0f2922 !important;
+  border-color: #065f46 !important;
+  color: #d1fae5 !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-rose-50,
+html.orio-midnight .orio-app-shell .bg-rose-50\/80,
+html.orio-midnight .orio-app-shell .bg-rose-50\/60,
+html.orio-midnight .orio-app-shell .bg-rose-50\/50,
+html.orio-midnight .orio-app-shell .bg-rose-50\/45,
+html.orio-midnight .orio-app-shell .bg-rose-100,
+html.orio-midnight .orio-app-shell .bg-rose-100\/80,
+html.orio-midnight .orio-app-shell .bg-rose-200,
+html.orio-midnight .orio-app-shell .bg-rose-200\/90,
+html.orio-midnight .orio-app-shell .bg-pink-50,
+html.orio-midnight .orio-app-shell .bg-pink-50\/50,
+html.orio-midnight .orio-app-shell .bg-pink-50\/30,
+html.orio-midnight .orio-app-shell .bg-pink-100 {
+  background-color: #2e1520 !important;
+  border-color: #9f1239 !important;
+  color: #ffe4e6 !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-violet-50,
+html.orio-midnight .orio-app-shell .bg-violet-50\/70,
+html.orio-midnight .orio-app-shell .bg-violet-50\/45,
+html.orio-midnight .orio-app-shell .bg-violet-100,
+html.orio-midnight .orio-app-shell .bg-violet-100\/90,
+html.orio-midnight .orio-app-shell .bg-indigo-50,
+html.orio-midnight .orio-app-shell .bg-indigo-50\/70,
+html.orio-midnight .orio-app-shell .bg-indigo-50\/40,
+html.orio-midnight .orio-app-shell .bg-indigo-50\/30,
+html.orio-midnight .orio-app-shell .bg-indigo-100,
+html.orio-midnight .orio-app-shell .bg-fuchsia-50,
+html.orio-midnight .orio-app-shell .bg-fuchsia-50\/80,
+html.orio-midnight .orio-app-shell .bg-fuchsia-100 {
+  background-color: #1f1938 !important;
+  border-color: #5b21b6 !important;
+  color: #ede9fe !important;
+}
+
+/* Chuyển các mảng gradient sáng sang tông Midnight sâu dịu mắt */
+html.orio-midnight .orio-app-shell [class*="from-[#ECFDF5]"],
+html.orio-midnight .orio-app-shell [class*="from-[#E0F7FA]"],
+html.orio-midnight .orio-app-shell [class*="from-[#FFF1F5]"],
+html.orio-midnight .orio-app-shell [class*="from-[#FFF1F2]"],
+html.orio-midnight .orio-app-shell [class*="from-[#FFF5F7]"],
+html.orio-midnight .orio-app-shell [class*="from-[#FFFBEB]"],
+html.orio-midnight .orio-app-shell [class*="from-[#ECFEFF]"],
+html.orio-midnight .orio-app-shell [class*="from-[#F0F9FF]"],
+html.orio-midnight .orio-app-shell [class*="from-[#F5F3FF]"],
+html.orio-midnight .orio-app-shell [class*="from-[#E0F2FE]"],
+html.orio-midnight .orio-app-shell [class*="from-sky-50"],
+html.orio-midnight .orio-app-shell [class*="from-sky-100"],
+html.orio-midnight .orio-app-shell [class*="from-emerald-50"],
+html.orio-midnight .orio-app-shell [class*="from-cyan-100"],
+html.orio-midnight .orio-app-shell [class*="from-amber-50"],
+html.orio-midnight .orio-app-shell [class*="from-rose-100"] {
+  background-image: linear-gradient(
+    135deg,
+    #121c33 0%,
+    #17233f 55%,
+    #1d1e38 100%
+  ) !important;
+  border-color: #334155 !important;
+}
+
+html.orio-midnight .orio-app-shell [class*="from-[#FFD6E5]"] {
+  background-image: linear-gradient(
+    135deg,
+    #331624 0%,
+    #211526 100%
+  ) !important;
+  border-color: #be123c !important;
+}
+
+html.orio-midnight .orio-app-shell [class*="from-[#FDE68A]"],
+html.orio-midnight .orio-app-shell [class*="from-[#FEF08A]"] {
+  background-image: linear-gradient(
+    135deg,
+    #302412 0%,
+    #1e1c26 100%
+  ) !important;
+  border-color: #b45309 !important;
+}
+
+html.orio-midnight .orio-app-shell [class*="from-[#E9D5FF]"] {
+  background-image: linear-gradient(
+    135deg,
+    #24193a 0%,
+    #181a30 100%
+  ) !important;
+  border-color: #7c3aed !important;
+}
+
+/* Chữ tối trên nền Midnight đổi sang trắng/pastel sáng dễ đọc */
+html.orio-midnight .orio-app-shell .text-slate-950,
+html.orio-midnight .orio-app-shell .text-slate-900,
+html.orio-midnight .orio-app-shell .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.orio-midnight .orio-app-shell .text-slate-700,
+html.orio-midnight .orio-app-shell .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.orio-midnight .orio-app-shell .text-slate-500,
+html.orio-midnight .orio-app-shell .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.orio-midnight .orio-app-shell .text-amber-950,
+html.orio-midnight .orio-app-shell .text-amber-900,
+html.orio-midnight .orio-app-shell .text-amber-800,
+html.orio-midnight .orio-app-shell .text-orange-950,
+html.orio-midnight .orio-app-shell .text-orange-900,
+html.orio-midnight .orio-app-shell .text-orange-800 {
+  color: #fde68a !important;
+}
+
+html.orio-midnight .orio-app-shell .text-rose-950,
+html.orio-midnight .orio-app-shell .text-rose-900,
+html.orio-midnight .orio-app-shell .text-rose-800,
+html.orio-midnight .orio-app-shell .text-pink-900 {
+  color: #fecdd3 !important;
+}
+
+html.orio-midnight .orio-app-shell .text-sky-950,
+html.orio-midnight .orio-app-shell .text-sky-900,
+html.orio-midnight .orio-app-shell .text-sky-800,
+html.orio-midnight .orio-app-shell .text-cyan-950,
+html.orio-midnight .orio-app-shell .text-cyan-900,
+html.orio-midnight .orio-app-shell .text-cyan-800 {
+  color: #bae6fd !important;
+}
+
+html.orio-midnight .orio-app-shell .text-emerald-950,
+html.orio-midnight .orio-app-shell .text-emerald-900,
+html.orio-midnight .orio-app-shell .text-emerald-800,
+html.orio-midnight .orio-app-shell .text-teal-950,
+html.orio-midnight .orio-app-shell .text-teal-900,
+html.orio-midnight .orio-app-shell .text-teal-800 {
+  color: #a7f3d0 !important;
+}
+
+html.orio-midnight .orio-app-shell .text-violet-950,
+html.orio-midnight .orio-app-shell .text-violet-900,
+html.orio-midnight .orio-app-shell .text-violet-800,
+html.orio-midnight .orio-app-shell .text-indigo-950,
+html.orio-midnight .orio-app-shell .text-indigo-900,
+html.orio-midnight .orio-app-shell .text-indigo-800,
+html.orio-midnight .orio-app-shell .text-fuchsia-950,
+html.orio-midnight .orio-app-shell .text-fuchsia-900 {
+  color: #ddd6fe !important;
+}
+
+/* KHÓA TƯƠNG PHẢN TUYỆT ĐỐI: Nút/Badge nền vàng sáng (amber-300/400/500) LUÔN dùng chữ tối đen */
+html.orio-midnight .orio-app-shell .bg-amber-300,
+html.orio-midnight .orio-app-shell .bg-amber-400,
+html.orio-midnight .orio-app-shell .bg-amber-500,
+html.orio-midnight .orio-app-shell .bg-yellow-300,
+html.orio-midnight .orio-app-shell .bg-yellow-400 {
+  color: #0f172a !important;
+}
+
+html.orio-midnight .orio-app-shell .bg-amber-300 *,
+html.orio-midnight .orio-app-shell .bg-amber-400 *,
+html.orio-midnight .orio-app-shell .bg-amber-500 *,
+html.orio-midnight .orio-app-shell .bg-yellow-300 *,
+html.orio-midnight .orio-app-shell .bg-yellow-400 * {
+  color: #0f172a !important;
+}
+
+/* Giữ viền rõ nét & thanh input tối sạch sẽ */
+html.orio-midnight .orio-app-shell .border-slate-100,
+html.orio-midnight .orio-app-shell .border-slate-200,
+html.orio-midnight .orio-app-shell .border-sky-100,
+html.orio-midnight .orio-app-shell .border-white {
+  border-color: #293548 !important;
+}
+
+html.orio-midnight .orio-app-shell input,
+html.orio-midnight .orio-app-shell select,
+html.orio-midnight .orio-app-shell textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.orio-midnight .orio-app-shell input::placeholder,
+html.orio-midnight .orio-app-shell textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.orio-midnight nav.fixed {
+  background-color: rgba(15, 23, 42, 0.97) !important;
+  border-color: #334155 !important;
+}
+
+/* Hiệu ứng nhấp nháy cận date 2 mức riêng cho chế độ ban đêm (dịu mắt, tương phản cao) */
+@keyframes orioBlinkYellowMidnight {
+  0%,
+  100% {
+    background-color: #2d220c;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    background-color: #42300e;
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55);
+  }
+}
+
+@keyframes orioBlinkRedMidnight {
+  0%,
+  100% {
+    background-color: #36131d;
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.4);
+  }
+  50% {
+    background-color: #4f1727;
+    border-color: #fb7185;
+    box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.65);
+  }
+}
+
+html.orio-midnight .orio-blink-yellow {
+  animation: orioBlinkYellowMidnight 1.35s ease-in-out infinite !important;
+}
+
+html.orio-midnight .orio-blink-red {
+  animation: orioBlinkRedMidnight 0.95s ease-in-out infinite !important;
+}
+
+/* Giữ nguyên màu giấy trắng chữ đen chuẩn ISO cho các bản xem trước trang in */
+html.orio-midnight .a4-report-sheet,
+html.orio-midnight .bm02-a5-sheet,
+html.orio-midnight .orio-tsc-page {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html.orio-midnight .a4-report-sheet *,
+html.orio-midnight .bm02-a5-sheet *,
+html.orio-midnight .orio-tsc-page * {
+  color: #000000 !important;
+}
+
+/* Chế độ in động: luôn đưa về trắng-đen tinh khiết */
+@media print {
+  html.orio-midnight body,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-block {
+    display: block !important;
+  }
+}
